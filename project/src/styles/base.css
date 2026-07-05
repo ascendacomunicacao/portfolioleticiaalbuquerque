@@ -1,0 +1,102 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--washi);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+html { scroll-behavior: auto; } /* Lenis controla o scroll, não o CSS nativo */
+
+body {
+  min-height: 100vh;
+}
+
+img, canvas { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+::selection { background: var(--brass); color: var(--ink); }
+
+:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, p { margin: 0; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--brass);
+}
+
+/* ---------- assinatura visual: névoa/grão atmosférico ---------- */
+/* Sutil overlay de ruído (SVG turbulence) por cima de tudo — a metáfora
+   visual do próprio motor de profundidade do site. Opacidade muito baixa
+   de propósito: deve ser sentido, não visto. */
+#atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,\
+<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>\
+<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter>\
+<rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+#atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,0.35) 100%);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+/* ---------- preloader ---------- */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+#preloader .bar {
+  width: min(240px, 60vw);
+  height: 1px;
+  background: rgba(237, 231, 218, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+
+#preloader .bar span {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: var(--brass);
+  transform-origin: left;
+}
+
+#preloader .label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--washi);
+  opacity: 0.6;
+}

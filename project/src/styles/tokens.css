@@ -1,0 +1,36 @@
+:root {
+  /* ---------- cor ---------- */
+  --ink: #1c1a17;          /* carvão quente, base de todo texto/fundo escuro */
+  --ink-soft: #2a2622;
+  --washi: #ede7da;        /* papel cru — fundo claro, mais acinzentado que o bege padrão de IA */
+  --umber: #6b4226;        /* madeira do tatame/biombo */
+  --brass: #a88547;        /* acento metálico discreto — nunca terracota */
+  --brass-soft: rgba(168, 133, 71, 0.35);
+  --clay: #b5654a;         /* barro do Cerrado — reservado para as cenas de Chapada */
+  --mist: rgba(237, 231, 218, 0.08);
+
+  /* ---------- tipografia ---------- */
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Instrument Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --tracking-eyebrow: 0.22em;
+
+  /* ---------- ritmo ---------- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 2rem;
+  --space-4: 4rem;
+  --space-5: 8rem;
+
+  /* ---------- motion ---------- */
+  --dur-fast: 0.4s;
+  --dur-med: 0.9s;
+  --dur-slow: 1.6s;
+}
+
+.reduced-motion * {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

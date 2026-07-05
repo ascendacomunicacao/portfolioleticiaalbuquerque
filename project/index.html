@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Letícia Albuquerque — Portfólio</title>
+    <meta name="description" content="Portfólio de design de Letícia Albuquerque — branding, social media e set &amp; prop." />
+
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/scenes/home/home.css" />
+    <link rel="stylesheet" href="/src/scenes/sala-japonesa/sala.css" />
+    <link rel="stylesheet" href="/src/components/infoTrigger.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/index.js",
+          "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger.js",
+          "gsap/CustomEase": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/CustomEase.js",
+          "gsap/MotionPathPlugin": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/MotionPathPlugin.js",
+          "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.mjs"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="atmosphere"></div>
+
+    <div id="preloader">
+      <div class="bar"><span></span></div>
+      <div class="label">0%</div>
+    </div>
+
+    <main id="stage">
+      <section id="scene-home" class="home"></section>
+      <section id="scene-sala" class="sala"></section>
+      <!--
+        Próximas cenas (a inserir na mesma ordem do Prompt Mestre):
+        <section id="scene-chapada" class="chapada"></section>
+        <section id="scene-chapada-2" class="chapada-2"></section>
+        <section id="scene-agendas" class="agendas"></section>
+      -->
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

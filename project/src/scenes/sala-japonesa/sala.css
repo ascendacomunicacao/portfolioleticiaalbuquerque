@@ -1,0 +1,63 @@
+.sala {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.sala__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sala__layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* a "janela" real: fica atrás da camada de fundo (z-index menor),
+   visível através do vão transparente que o chroma-key abriu.
+   Placeholder até a cena da Chapada existir de fato. */
+.sala__window {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #d9c39a 0%, #c99a6b 45%, #8a5a3a 100%);
+}
+
+.sala__window::after {
+  content: "AQUI ENTRA A CENA DA CHAPADA";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: rgba(28, 26, 23, 0.5);
+  text-align: center;
+  padding: 0 10%;
+}
+
+.sala__caption {
+  position: absolute;
+  bottom: var(--space-4);
+  left: var(--space-4);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  opacity: 0;
+}
+
+.sala__caption .title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--washi);
+}
